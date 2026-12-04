@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Krishna P. Pandey | Physical Chemistry, RSML Latur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F4; --panel:#FFFFFF; --ink:#0E1A2B; --muted:#51607A;
+  --cobalt:#1D3BB3; --flame:#FF6A1A; --mint:#CFEADF; --line:#C9D5D0; --good:#14915a; --bad:#d63b2f;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Source Serif 4',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0D1522; --panel:#142033; --ink:#E9EFF8; --muted:#9AA9C2;
+    --cobalt:#8EA2FF; --flame:#FF8A4D; --mint:#1B3A36; --line:#243350; --good:#3ccf8e; --bad:#ff6b5e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.45}
+h1,h2,h3,.ui{font-family:var(--display)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flame);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--flame);z-index:20}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--display);font-weight:800;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.brand span{color:var(--flame)}
+nav ul{display:flex;gap:18px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{font-family:var(--display);font-size:.9rem;text-decoration:none;color:var(--muted);white-space:nowrap}
+nav li a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center}
+.badge{position:absolute;right:2%;bottom:14%;background:var(--flame);color:#fff;font-family:var(--display);font-weight:800;border-radius:14px;padding:6px 14px;line-height:1.1;border:2px solid var(--ink);transform:rotate(-4deg)}
+.badge small{display:block;font-weight:600;font-size:.7rem}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,6.4vw,4.4rem);line-height:.98;letter-spacing:-.03em}
+.hero h1 small{display:block;font-weight:400;font-size:.32em;letter-spacing:0;color:var(--muted);margin-bottom:10px}
+.hero p.lead{margin-top:18px;max-width:34ch;font-size:1.2rem}
+.hero p.where{margin-top:10px;font-family:var(--display);color:var(--cobalt);font-weight:600}
+.hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:10px;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.sm{padding:8px 14px;font-size:.9rem}
+.btn:hover{border-color:var(--flame)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.ticker{overflow:hidden;border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:600}
+.ticker div{display:flex;width:max-content;animation:slide 38s linear infinite}
+.ticker span{padding:10px 28px;white-space:nowrap}
+.ticker span:nth-child(3n){color:var(--flame)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:64px 0}
+section h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+section .intro{color:var(--muted);max-width:58ch;margin-bottom:26px}
+
+.about{display:grid;grid-template-columns:1fr;gap:20px;max-width:720px}
+.about p+p{margin-top:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts div{border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font-family:var(--display);background:var(--panel)}
+.facts b{font-size:1.5rem;display:block;line-height:1.1}
+.facts span{font-size:.85rem;color:var(--muted)}
+
+/* lab */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--panel);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--flame);color:#fff;border-color:var(--ink)}
+.simcard{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:14px;max-width:760px}
+.simcard canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--paper)}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:10px;font-family:var(--display);font-size:.9rem}
+.ctl label{min-width:84px}
+.ctl input[type=range]{flex:1;accent-color:var(--flame);height:32px;min-width:0}
+.ctl b{min-width:64px;text-align:right}
+.read{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-family:var(--display);font-size:.9rem}
+.read .bar{height:8px;background:var(--mint);border-radius:6px;overflow:hidden;width:120px;align-self:center}
+.read .bar i{display:block;height:100%;width:30%;background:var(--flame)}
+.cap{margin-top:12px;font-size:.98rem;color:var(--muted);line-height:1.5}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.eqline{font-family:var(--display);font-weight:600;color:var(--cobalt);margin-top:10px;font-size:.95rem}
+.gwrap{position:relative;height:40px;background:var(--mint);border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.gwrap::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+.gfill{position:absolute;top:0;bottom:0;transition:width .3s,background .3s}
+.gscale{display:flex;justify-content:space-between;font-family:var(--display);font-size:.8rem;color:var(--muted)}
+.gbig{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1.1;margin-top:10px}
+.gbig.good{color:var(--good)} .gbig.bad{color:var(--bad)}
+
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.topic{background:var(--panel);border:2px solid var(--ink);padding:18px}
+.topic:nth-child(even){border-radius:16px 16px 16px 40px}
+.topic:nth-child(odd){border-radius:16px 40px 16px 16px}
+.topic h3{font-size:1.15rem;margin-bottom:6px}
+.topic .eq{font-family:var(--display);color:var(--cobalt);font-weight:600;font-size:.95rem;margin-bottom:6px}
+.topic p{font-size:.95rem;color:var(--muted);line-height:1.5}
+
+/* quiz */
+.exam{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:22px;max-width:760px}
+.exam .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--display);font-size:.9rem;margin-bottom:14px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.pill.warn{border-color:var(--flame);color:var(--flame)}
+.q{font-size:1.2rem;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:1rem;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt:hover{border-color:var(--cobalt)}
+.opt.sel{border-color:var(--cobalt);background:var(--mint)}
+.opt.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--panel))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--panel))}
+.note{font-family:var(--display);font-size:.85rem;color:var(--muted);margin-top:14px}
+.score{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1}
+.conf{position:fixed;top:-14px;width:10px;height:14px;z-index:30;pointer-events:none;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.list{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:18px}
+.list h3{margin-bottom:10px}
+.list li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:.97rem}
+.list li:first-of-type{border-top:0}
+.tag{font-family:var(--display);font-size:.72rem;background:var(--mint);color:var(--cobalt);border-radius:6px;padding:1px 8px;margin-left:6px}
+
+footer{padding:40px 0 60px;border-top:1px solid var(--line);font-family:var(--display);font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+/* portrait-first hero */
+.hero{padding:38px 0 46px}
+.hero .wrap{grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);gap:42px}
+.hero-photo{position:relative;max-width:500px;margin:0 auto;width:100%;border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--mint);box-shadow:12px 12px 0 var(--mint);isolation:isolate}
+.hero-photo img{display:block;width:100%;height:clamp(350px,48vw,510px);object-fit:cover;object-position:50% 18%}
+.photo-caption{position:absolute;left:14px;bottom:14px;padding:9px 13px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(14,26,43,.88);color:#fff;font:700 .72rem var(--display);letter-spacing:.06em;backdrop-filter:blur(8px)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55e39a;margin-right:7px;box-shadow:0 0 0 4px rgba(85,227,154,.16);animation:pulse 1.8s infinite}
+.hero-photo .badge{right:14px;top:14px;bottom:auto}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(85,227,154,0)}}
+/* animated concept cards */
+.motion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.motion-card{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px;min-height:205px;overflow:hidden}
+.motion-card h3{font:700 1.1rem var(--display);margin:12px 0 4px}
+.motion-card p{font-size:.92rem;color:var(--muted);line-height:1.45}
+.motion-stage{height:88px;position:relative;border-radius:12px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.particle{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cobalt);animation:brownian 3s ease-in-out infinite alternate}
+.particle:nth-child(2n){background:var(--flame);animation-delay:-1.2s}
+@keyframes brownian{0%{transform:translate(0,0)}25%{transform:translate(48px,22px)}50%{transform:translate(105px,-10px)}75%{transform:translate(155px,30px)}100%{transform:translate(205px,5px)}}
+.energy-line{position:absolute;left:8%;right:8%;top:48px;height:3px;background:var(--line)}
+.energy-line:before{content:"";position:absolute;left:0;top:-23px;width:100%;height:26px;border-top:4px solid var(--flame);border-radius:50% 50% 0 0;transform:skewY(-8deg);animation:energy 2.8s ease-in-out infinite alternate}
+@keyframes energy{to{transform:skewY(8deg) translateY(-9px)}}
+.electron-track{position:absolute;left:50%;top:50%;width:110px;height:42px;border:2px solid var(--cobalt);border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+.electron-track:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--flame);left:12px;top:-5px;box-shadow:0 0 12px var(--flame);animation:electron 2.2s linear infinite}
+@keyframes electron{to{transform:translate(82px,42px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:26px}.hero-photo{max-width:430px}.hero-photo img{height:clamp(330px,95vw,470px)}}
+@media(prefers-reduced-motion:reduce){.live-dot,.particle,.energy-line:before,.electron-track:after{animation:none}}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px}
+  body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker div{animation:none}.gfill{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">K.P. Pandey<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#motion">In Motion</a></li>
+      <li><a href="#lab">Live Lab</a></li>
+      <li><a href="#teaches">Syllabus</a></li>
+      <li><a href="#tests">Tests</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-photo">
+      <img alt="Mr. Krishna P. Pandey in his classroom" src="krishna-pandey-portrait.png">
+      <div class="photo-caption"><span class="live-dot"></span> PHYSICAL CHEMISTRY · RSML LATUR</div>
+      <div class="badge"><span data-count="15">0</span>+<small>years teaching</small></div>
+    </div>
+    <div>
+      <h1><small>Mr.</small>Krishna P. Pandey</h1>
+      <p class="lead">Physical chemistry, taught from first principles. Fifteen years of making numericals feel obvious.</p>
+      <p class="where">Physical Chemistry faculty, RSML Latur</p>
+      <div class="cta">
+        <a class="btn" href="#lab">Open the live lab</a>
+        <a class="btn alt" href="#tests">Try a sample test</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>The teacher students look for</h2>
+    <div class="about">
+      <div>
+        <p>Mr. Krishna P. Pandey has spent more than fifteen years teaching physical chemistry, the part of the subject where students either panic or fall in love. His classes are built to produce the second reaction.</p>
+        <p>He starts with why a formula exists, then lets the numericals follow. Thermodynamics, kinetics, equilibrium and electrochemistry stop being things to memorise and become things students can reason through, even in an exam hall.</p>
+        <p>Today he teaches at RSML, Latur, where his clear explanations and calm problem-solving have made his lectures a favourite.</p>
+        <div class="facts">
+          <div><b><span data-count="15">0</span>+</b><span>years teaching</span></div>
+          <div><b>RSML</b><span>Latur</span></div>
+          <div><b>Physical</b><span>Chemistry</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="motion">
+  <div class="wrap">
+    <h2>See chemistry in motion</h2>
+    <p class="intro">A few ideas become easier when you can actually watch what is happening at the molecular level.</p>
+    <div class="motion-grid">
+      <article class="motion-card"><div class="motion-stage" aria-hidden="true"><i class="particle" style="left:5%;top:20%;animation-delay:-0s"></i><i class="particle" style="left:20%;top:65%;animation-delay:-0.4s"></i><i class="particle" style="left:38%;top:30%;animation-delay:-0.8s"></i><i class="particle" style="left:55%;top:70%;animation-delay:-1.2s"></i><i class="particle" style="left:72%;top:18%;animation-delay:-1.6s"></i><i class="particle" style="left:88%;top:55%;animation-delay:-2s"></i></div><h3>Random molecular motion</h3><p>Particles move continuously and collide with one another and the container walls.</p></article>
+      <article class="motion-card"><div class="motion-stage" aria-hidden="true"><div class="energy-line"></div></div><h3>Energy changes</h3><p>Visualise how energy barriers shape the path from reactants to products.</p></article>
+      <article class="motion-card"><div class="motion-stage" aria-hidden="true"><div class="electron-track"></div></div><h3>Electron movement</h3><p>Follow the idea of electron flow that powers a galvanic cell.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <h2>The live chemistry lab</h2>
+    <p class="intro">Every concept he teaches, running in front of you. Drag the sliders and watch the chemistry respond.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab on" role="tab" aria-selected="true" data-sim="gas">Gases</button>
+      <button class="tab" role="tab" aria-selected="false" data-sim="kin">Kinetics</button>
+      <button class="tab" role="tab" aria-selected="false" data-sim="eq">Equilibrium</button>
+      <button class="tab" role="tab" aria-selected="false" data-sim="cell">Electrochemistry</button>
+      <button class="tab" role="tab" aria-selected="false" data-sim="thermo">Thermodynamics</button>
+    </div>
+
+    <div class="simcard">
+      <!-- GAS -->
+      <div class="panel" id="p-gas">
+        <canvas id="gas" width="640" height="400"></canvas>
+        <div class="ctl"><label for="g-t">Temperature</label><input id="g-t" type="range" min="150" max="900" step="10" value="300"><b id="g-tv">300 K</b></div>
+        <div class="ctl"><label for="g-v">Volume</label><input id="g-v" type="range" min="40" max="100" step="2" value="100"><b id="g-vv">100%</b></div>
+        <div class="read"><span>Pressure <b id="g-p">x1.0</b></span><span class="bar"><i id="g-bar"></i></span></div>
+        <p class="cap">Heat the gas and the particles hit the walls harder. Squeeze the volume and they hit more often. Both raise the pressure, which is PV = nRT in action.</p>
+      </div>
+      <!-- KINETICS -->
+      <div class="panel" id="p-kin" hidden>
+        <canvas id="kin" width="640" height="360"></canvas>
+        <div class="ctl"><label for="k-k">Rate constant</label><input id="k-k" type="range" min="10" max="100" step="5" value="40"><b id="k-kv">0.40 s⁻¹</b></div>
+        <div class="read"><span>Half-life <b id="k-half">1.73 s</b></span><span>Remaining A <b id="k-rem">100%</b></span></div>
+        <p class="cap">Blue molecules (A) turn into orange ones (B). The solid line is what actually happened, the dashed line is [A] = [A]₀e<sup>−kt</sup>. Notice the half-life stays the same however much is left.</p>
+      </div>
+      <!-- EQUILIBRIUM -->
+      <div class="panel" id="p-eq" hidden>
+        <canvas id="eq" width="640" height="360"></canvas>
+        <div class="btnrow">
+          <button class="btn sm" id="e-addA">Add A</button>
+          <button class="btn sm" id="e-addB">Add B</button>
+          <button class="btn sm alt" id="e-remB">Remove B</button>
+          <button class="btn sm alt" id="e-reset">Reset</button>
+        </div>
+        <div class="read"><span id="e-q">Q = 0.00, K = 2.00</span><span id="e-s"></span></div>
+        <p class="cap">A ⇌ B with K = 2. Disturb the system and it fights back. This is Le Chatelier's principle: the reaction shifts until Q returns to K.</p>
+      </div>
+      <!-- CELL -->
+      <div class="panel" id="p-cell" hidden>
+        <canvas id="cell" width="640" height="420"></canvas>
+        <div class="ctl"><label for="c-z">[Zn²⁺]</label><input id="c-z" type="range" min="-3" max="0" step="0.1" value="0"><b id="c-zv">1 M</b></div>
+        <div class="ctl"><label for="c-c">[Cu²⁺]</label><input id="c-c" type="range" min="-3" max="0" step="0.1" value="0"><b id="c-cv">1 M</b></div>
+        <div class="eqline" id="c-eq"></div>
+        <p class="cap">Electrons leave zinc (oxidation) and travel through the wire to copper (reduction). Change the concentrations and the Nernst equation changes the cell voltage, so the electrons speed up or slow down.</p>
+      </div>
+      <!-- THERMO -->
+      <div class="panel" id="p-thermo" hidden>
+        <div class="ctl"><label for="t-h">ΔH</label><input id="t-h" type="range" min="-200" max="200" step="5" value="-80"><b id="t-hv">-80 kJ</b></div>
+        <div class="ctl"><label for="t-s">ΔS</label><input id="t-s" type="range" min="-300" max="300" step="5" value="-100"><b id="t-sv">-100 J/K</b></div>
+        <div class="ctl"><label for="t-t">Temperature</label><input id="t-t" type="range" min="100" max="1000" step="10" value="300"><b id="t-tv">300 K</b></div>
+        <div class="gbig" id="t-g">ΔG = 0</div>
+        <div class="gwrap"><div class="gfill" id="t-fill"></div></div>
+        <div class="gscale"><span>Spontaneous</span><span>Not spontaneous</span></div>
+        <div class="eqline" id="t-note"></div>
+        <p class="cap">ΔG = ΔH − TΔS decides whether a reaction goes on its own. When ΔH and ΔS have the same sign, temperature can flip the answer. Find the temperature where the bar crosses zero.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaches">
+  <div class="wrap">
+    <h2>What he teaches</h2>
+    <p class="intro">Every chapter comes with the concept, the derivation and plenty of numericals.</p>
+    <div class="topics">
+      <div class="topic"><h3>Thermodynamics</h3><div class="eq">ΔG = ΔH − TΔS</div><p>Energy, enthalpy, entropy and spontaneity, step by step.</p></div>
+      <div class="topic"><h3>Chemical Kinetics</h3><div class="eq">k = A·e^(−Ea/RT)</div><p>Rate laws, order, half-life and the Arrhenius equation.</p></div>
+      <div class="topic"><h3>Chemical Equilibrium</h3><div class="eq">Kp = Kc(RT)^Δn</div><p>Le Chatelier, ionic equilibrium, buffers and pH.</p></div>
+      <div class="topic"><h3>Electrochemistry</h3><div class="eq">E = E° − (0.059/n)·log Q</div><p>Cells, Nernst equation, conductance and electrolysis.</p></div>
+      <div class="topic"><h3>Gaseous State</h3><div class="eq">PV = nRT</div><p>Gas laws, kinetic theory and real gases.</p></div>
+      <div class="topic"><h3>Solutions</h3><div class="eq">ΔTf = i·Kf·m</div><p>Colligative properties and Raoult's law.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="wrap">
+    <h2>Online tests</h2>
+    <p class="intro">This is a working sample. The real version adds student login, one attempt per test and server-side checking.</p>
+    <div class="exam" id="exam"></div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <h2>Notes and announcements</h2>
+    <div class="cols">
+      <div class="list">
+        <h3>Notes<span class="tag">sample</span></h3>
+        <ul>
+          <li>Thermodynamics: formula sheet (PDF)</li>
+          <li>Chemical kinetics: 50 solved numericals</li>
+          <li>Electrochemistry: Nernst equation made easy</li>
+        </ul>
+      </div>
+      <div class="list">
+        <h3>Announcements<span class="tag">sample</span></h3>
+        <ul>
+          <li>Chapter test on Equilibrium this Saturday</li>
+          <li>Doubt-clearing session before the unit exam</li>
+          <li>New notes uploaded for Solutions</li>
+        </ul>
+      </div>
+      <div class="list">
+        <h3>Results<span class="tag">sample data</span></h3>
+        <ul>
+          <li>Student A: 18 / 20</li>
+          <li>Student B: 16 / 20</li>
+          <li>Student C: 15 / 20</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">After every test each student sees a score and a question-by-question review. Mr. Pandey sees the full class table and can export it to Excel.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="intro">Teaching at RSML, Latur. Contact details will be added here.</p>
+    <a class="btn" href="#top">Back to top</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Demo preview for Mr. Krishna P. Pandey</span><span>Built by CODEX〄VNM</span></div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT='600 14px system-ui, sans-serif';
+const loops=[];
+let active='gas',labVisible=false;
+
+/* ticker */
+(function(){
+  const eq=['PV = nRT','ΔG = ΔH − TΔS','k = A·e^(−Ea/RT)','E = E° − (0.059/n) log Q','ΔTf = i·Kf·m','t½ = 0.693 / k','Kp = Kc(RT)^Δn','pH = −log[H⁺]','ΔU = q + w','P·V^γ = constant'];
+  const html=eq.map(e=>`<span>${e}</span>`).join('');
+  $('tick').innerHTML=html+html;
+})();
+
+/* scroll progress */
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* count-up */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,to=+el.dataset.count;let n=0;
+    if(reduce){el.textContent=to;return}
+    const id=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(id)},70);
+  }),{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+})();
+
+/* lab visibility + tabs */
+new IntersectionObserver(es=>{labVisible=es[0].isIntersecting},{threshold:.1}).observe($('lab'));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  active=b.dataset.sim;
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+active);
+});
+const on=(n)=>active===n&&labVisible;
+
+/* ---------- GAS ---------- */
+(function(){
+  const cv=$('gas'),ctx=cv.getContext('2d'),W=640,H=400,N=60,r=6,P=[];
+  for(let i=0;i<N;i++){
+    const a=Math.random()*6.283,f=.5+Math.sqrt(-Math.log(1-Math.random()))*.8;
+    P.push({x:20+Math.random()*(W-40),y:20+Math.random()*(H-40),vx:Math.cos(a)*f,vy:Math.sin(a)*f});
+  }
+  let T=300,V=100,press=0,base=1;
+  function move(){
+    const s=Math.sqrt(T/300)*3.2,Wv=W*V/100;let imp=0;
+    for(const p of P){
+      p.x+=p.vx*s;p.y+=p.vy*s;
+      if(p.x<r){p.x=r;p.vx=Math.abs(p.vx);imp+=p.vx*s}
+      if(p.x>Wv-r){p.x=Wv-r;p.vx=-Math.abs(p.vx);imp+=-p.vx*s}
+      if(p.y<r){p.y=r;p.vy=Math.abs(p.vy);imp+=p.vy*s}
+      if(p.y>H-r){p.y=H-r;p.vy=-Math.abs(p.vy);imp+=-p.vy*s}
+    }
+    return imp;
+  }
+  let a=0;for(let i=0;i<600;i++)a+=move();base=a/600;press=base;
+  $('g-t').oninput=e=>{T=+e.target.value;$('g-tv').textContent=T+' K'};
+  $('g-v').oninput=e=>{V=+e.target.value;$('g-vv').textContent=V+'%'};
+  loops.push(()=>{
+    if(!on('gas'))return;
+    const imp=move(),Wv=W*V/100;press+=(imp-press)*.05;
+    ctx.fillStyle=css('--paper');ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=css('--line');ctx.lineWidth=1;
+    for(let g=40;g<W;g+=40){ctx.beginPath();ctx.moveTo(g,0);ctx.lineTo(g,H);ctx.stroke()}
+    for(let g=40;g<H;g+=40){ctx.beginPath();ctx.moveTo(0,g);ctx.lineTo(W,g);ctx.stroke()}
+    ctx.fillStyle=css('--mint');ctx.fillRect(Wv,0,W-Wv,H);
+    ctx.fillStyle=css('--flame');ctx.fillRect(Wv,0,6,H);
+    for(const p of P){
+      const sp=Math.hypot(p.vx,p.vy)*Math.sqrt(T/300)*3.2,t=Math.min(1,sp/6);
+      ctx.fillStyle=`hsl(${225-t*205} 85% 58%)`;
+      ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+    }
+    const rel=press/base;
+    $('g-p').textContent='x'+rel.toFixed(1);
+    $('g-bar').style.width=Math.min(100,rel*30)+'%';
+  });
+})();
+
+/* ---------- KINETICS ---------- */
+(function(){
+  const cv=$('kin'),ctx=cv.getContext('2d'),W=640,H=360,N=90,TMAX=8;
+  let k=.4,P,t,hist,hold;
+  function init(){
+    P=[];for(let i=0;i<N;i++){const a=Math.random()*6.283;P.push({x:10+Math.random()*320,y:10+Math.random()*340,vx:Math.cos(a)*1.4,vy:Math.sin(a)*1.4,b:false})}
+    t=0;hist=[];hold=0;
+  }
+  init();
+  $('k-k').oninput=e=>{k=e.target.value/100;$('k-kv').textContent=k.toFixed(2)+' s⁻¹';$('k-half').textContent=(.693/k).toFixed(2)+' s';init()};
+  const px=t=>385+(t/TMAX)*235,py=f=>40+(1-f)*270;
+  loops.push(()=>{
+    if(!on('kin'))return;
+    const dt=1/60;
+    if(t<TMAX){
+      t+=dt;
+      for(const p of P)if(!p.b&&Math.random()<k*dt)p.b=true;
+      hist.push([t,P.filter(p=>!p.b).length/N]);
+    }else{hold++;if(hold>90)init()}
+    for(const p of P){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<8||p.x>332)p.vx*=-1;if(p.y<8||p.y>352)p.vy*=-1;
+    }
+    ctx.fillStyle=css('--paper');ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=css('--line');ctx.lineWidth=2;ctx.strokeRect(2,2,336,356);
+    for(const p of P){ctx.fillStyle=p.b?css('--flame'):css('--cobalt');ctx.beginPath();ctx.arc(p.x,p.y,6,0,7);ctx.fill()}
+    // plot
+    ctx.strokeStyle=css('--muted');ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(px(0),py(1)-8);ctx.lineTo(px(0),py(0));ctx.lineTo(px(TMAX),py(0));ctx.stroke();
+    ctx.fillStyle=css('--muted');ctx.font=FONT;ctx.textAlign='left';
+    ctx.fillText('[A]',px(0)-4,28);ctx.fillText('time (s)',px(TMAX)-52,py(0)+22);
+    ctx.setLineDash([6,5]);ctx.strokeStyle=css('--muted');ctx.beginPath();
+    for(let x=0;x<=TMAX;x+=.1){const X=px(x),Y=py(Math.exp(-k*x));x?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
+    ctx.stroke();ctx.setLineDash([]);
+    const th=.693/k;
+    if(th<TMAX){ctx.strokeStyle=css('--flame');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px(th),py(0));ctx.lineTo(px(th),py(.5));ctx.lineTo(px(0),py(.5));ctx.stroke();
+      ctx.fillStyle=css('--flame');ctx.fillText('t½',px(th)-8,py(0)+16)}
+    ctx.strokeStyle=css('--cobalt');ctx.lineWidth=3;ctx.beginPath();
+    hist.forEach(([tt,f],i)=>i?ctx.lineTo(px(tt),py(f)):ctx.moveTo(px(tt),py(f)));ctx.stroke();
+    $('k-rem').textContent=Math.round((hist.length?hist[hist.length-1][1]:1)*100)+'%';
+  });
+})();
+
+/* ---------- EQUILIBRIUM ---------- */
+(function(){
+  const cv=$('eq'),ctx=cv.getContext('2d'),W=640,H=360,kf=.8,kr=.4,K=kf/kr;
+  let A=12,B=0;
+  const fix=()=>{A=Math.min(A,36);B=Math.min(B,36)};
+  $('e-addA').onclick=()=>{A+=6;fix()};
+  $('e-addB').onclick=()=>{B+=6;fix()};
+  $('e-remB').onclick=()=>{B=Math.max(0,B-5)};
+  $('e-reset').onclick=()=>{A=12;B=0};
+  function dots(val,x0,col){
+    const n=Math.round(val);ctx.fillStyle=col;
+    for(let i=0;i<n;i++){const cx=x0+22+(i%6)*34,cy=270-Math.floor(i/6)*36;ctx.beginPath();ctx.arc(cx,cy,12,0,7);ctx.fill()}
+  }
+  function arrow(x0,x1,y,w,col){
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(2,w);
+    const d=x1>x0?1:-1;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1-d*14,y);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x1-d*22,y-12);ctx.lineTo(x1-d*22,y+12);ctx.fill();
+  }
+  loops.push(()=>{
+    if(!on('eq'))return;
+    const dt=1/60*1.2,rate=-kf*A+kr*B;
+    A+=rate*dt;B-=rate*dt;
+    ctx.fillStyle=css('--paper');ctx.fillRect(0,0,W,H);
+    ctx.lineWidth=3;ctx.strokeStyle=css('--ink');
+    ctx.strokeRect(30,40,230,260);ctx.strokeRect(380,40,230,260);
+    dots(A,30,css('--cobalt'));dots(B,380,css('--flame'));
+    ctx.fillStyle=css('--ink');ctx.font='700 16px system-ui, sans-serif';ctx.textAlign='center';
+    ctx.fillText('Reactant A: '+A.toFixed(1),145,330);ctx.fillText('Product B: '+B.toFixed(1),495,330);
+    arrow(272,368,130,kf*A*.45,css('--cobalt'));
+    arrow(368,272,230,kr*B*.45,css('--flame'));
+    const Q=B/Math.max(A,.01),d=Q-K;
+    $('e-q').textContent='Q = '+Q.toFixed(2)+', K = '+K.toFixed(2);
+    $('e-s').textContent=Math.abs(d)<.05?'At equilibrium':d>0?'Q > K: shifting toward reactants':'Q < K: shifting toward products';
+  });
+})();
+
+/* ---------- ELECTROCHEMISTRY ---------- */
+(function(){
+  const cv=$('cell'),ctx=cv.getContext('2d'),W=640,H=420;
+  let lz=0,lc=0,E=1.1,phase=0;
+  const wire=[[145,110],[145,70],[475,70],[475,110]];
+  const bridge=[[210,250],[210,160],[430,160],[430,250]];
+  function len(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
+  function at(p,s){
+    s=((s%len(p))+len(p))%len(p);
+    for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+      if(s<=l){const f=s/l;return [p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f]}s-=l}
+    return p[p.length-1];
+  }
+  const conc=l=>(Math.pow(10,l)>=.1?Math.pow(10,l).toFixed(2):Math.pow(10,l).toFixed(3))+' M';
+  function calc(){
+    E=1.10+0.0296*(lc-lz);
+    $('c-zv').textContent=conc(lz);$('c-cv').textContent=conc(lc);
+    $('c-eq').textContent='E = 1.10 − (0.0592/2) log([Zn²⁺]/[Cu²⁺]) = '+E.toFixed(3)+' V';
+  }
+  $('c-z').oninput=e=>{lz=+e.target.value;calc()};
+  $('c-c').oninput=e=>{lc=+e.target.value;calc()};
+  calc();
+  const poly=(p,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineJoin='round';ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()};
+  loops.push(()=>{
+    if(!on('cell'))return;
+    ctx.fillStyle=css('--paper');ctx.fillRect(0,0,W,H);
+    const ink=css('--ink');
+    // liquids
+    ctx.fillStyle=`rgba(150,170,190,${.2+.5*(lz+3)/3})`;ctx.fillRect(62,230,186,138);
+    ctx.fillStyle=`rgba(40,110,220,${.2+.5*(lc+3)/3})`;ctx.fillRect(392,230,186,138);
+    // beakers
+    ctx.strokeStyle=ink;ctx.lineWidth=4;
+    [[60,200],[390,200]].forEach(([x,y])=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,370);ctx.lineTo(x+190,370);ctx.lineTo(x+190,y);ctx.stroke()});
+    // plates
+    ctx.fillStyle='#8a97a8';ctx.fillRect(135,110,20,220);
+    ctx.fillStyle='#c8743a';ctx.fillRect(465,110,20,220);
+    // salt bridge
+    poly(bridge,ink,26);poly(bridge,css('--mint'),18);
+    const sp=E*45;
+    phase+=reduce?0:sp/60;
+    for(let i=0;i<4;i++){
+      let q=at(bridge,i*len(bridge)/4+phase*.6);ctx.fillStyle=css('--flame');ctx.beginPath();ctx.arc(q[0],q[1],5,0,7);ctx.fill();
+      q=at(bridge,i*len(bridge)/4+len(bridge)/8-phase*.6);ctx.fillStyle=css('--cobalt');ctx.beginPath();ctx.arc(q[0],q[1],5,0,7);ctx.fill();
+    }
+    // wire + electrons
+    poly(wire,ink,4);
+    const L=len(wire);
+    for(let i=0;i<12;i++){
+      const q=at(wire,i*L/12+phase*2.2);
+      ctx.fillStyle='#f6c90e';ctx.strokeStyle=ink;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(q[0],q[1],6,0,7);ctx.fill();ctx.stroke();
+    }
+    // voltmeter
+    ctx.fillStyle=css('--panel');ctx.strokeStyle=ink;ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(310,70,38,0,7);ctx.fill();ctx.stroke();
+    ctx.fillStyle=ink;ctx.textAlign='center';ctx.font='800 17px system-ui, sans-serif';
+    ctx.fillText(E.toFixed(3),310,72);ctx.font='600 12px system-ui, sans-serif';ctx.fillText('volts',310,90);
+    // labels
+    ctx.font='700 14px system-ui, sans-serif';
+    ctx.fillText('Zn anode (−)',155,395);ctx.fillText('oxidation',155,412);
+    ctx.fillText('Cu cathode (+)',485,395);ctx.fillText('reduction',485,412);
+    ctx.font='600 13px system-ui, sans-serif';ctx.fillStyle=css('--muted');
+    ctx.fillText('electrons flow Zn → Cu',310,38);ctx.fillText('salt bridge',320,150);
+  });
+})();
+
+/* ---------- THERMO ---------- */
+(function(){
+  const h=$('t-h'),s=$('t-s'),t=$('t-t');
+  function upd(){
+    const H=+h.value,S=+s.value,T=+t.value,G=H-T*S/1000;
+    $('t-hv').textContent=H+' kJ';$('t-sv').textContent=S+' J/K';$('t-tv').textContent=T+' K';
+    const el=$('t-g'),f=$('t-fill'),pct=Math.min(50,Math.abs(G)/500*50);
+    el.textContent='ΔG = '+G.toFixed(1)+' kJ';
+    el.className='gbig '+(G<0?'good':'bad');
+    f.style.width=pct+'%';f.style.background=G<0?css('--good'):css('--bad');
+    if(G<0){f.style.right='50%';f.style.left='auto'}else{f.style.left='50%';f.style.right='auto'}
+    let note=G<0?'Spontaneous at this temperature.':'Not spontaneous at this temperature.';
+    if(S!==0&&H*S>0)note+=' The sign flips near '+Math.round(H*1000/S)+' K.';
+    else if(H<0&&S>0)note+=' Spontaneous at every temperature.';
+    else if(H>0&&S<0)note+=' Never spontaneous at any temperature.';
+    $('t-note').textContent=note;
+  }
+  [h,s,t].forEach(x=>x.oninput=upd);upd();
+})();
+
+/* ---------- QUIZ ---------- */
+(function(){
+  const Q=[
+    {q:'At constant temperature, the volume of a fixed amount of ideal gas is halved. The pressure becomes:',o:['Half','Double','Four times','Unchanged'],a:1},
+    {q:'The unit of the rate constant for a first-order reaction is:',o:['mol L⁻¹ s⁻¹','L mol⁻¹ s⁻¹','s⁻¹','mol² L⁻² s⁻¹'],a:2},
+    {q:'For a system at equilibrium at constant T and P, the value of ΔG is:',o:['Positive','Negative','Zero','Equal to ΔH'],a:2},
+    {q:'N₂ + 3H₂ ⇌ 2NH₃ (exothermic). Increasing the pressure shifts the equilibrium:',o:['To the left','To the right','No shift','Cannot be said'],a:1},
+    {q:'In a galvanic cell, oxidation takes place at the:',o:['Cathode','Anode','Salt bridge','Both electrodes'],a:1}
+  ];
+  const TIME=120,MAXS=3,box=$('exam');
+  let i,ans,left,timer,strikes,live=false;
+  function start(){i=0;ans=Array(Q.length).fill(null);left=TIME;strikes=0;live=true;clearInterval(timer);
+    timer=setInterval(()=>{left--;if(left<=0)finish('Time up');else head()},1000);render()}
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function head(){const h=$('hd');if(!h)return;
+    h.innerHTML=`<span class="pill">Question ${i+1} of ${Q.length}</span><span class="pill ${strikes?'warn':''}">Tab switches ${strikes}/${MAXS}</span><span class="pill ${left<30?'warn':''}">${fmt(left)}</span>`}
+  function render(){
+    const q=Q[i];
+    box.innerHTML=`<div class="top" id="hd"></div><p class="q">${q.q}</p>`+
+      q.o.map((t,k)=>`<button class="opt ${ans[i]===k?'sel':''}" data-k="${k}">${t}</button>`).join('')+
+      `<div style="display:flex;gap:10px;margin-top:6px"><button class="btn alt" id="prev" ${i?'':'disabled'}>Previous</button><button class="btn" id="next">${i===Q.length-1?'Submit test':'Next'}</button></div>
+       <p class="note">Switching tabs is logged. After ${MAXS} switches the test submits automatically.</p>`;
+    head();
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;render()});
+    $('prev').onclick=()=>{i--;render()};
+    $('next').onclick=()=>{if(i===Q.length-1)finish('Submitted');else{i++;render()}};
+  }
+  function confetti(){
+    if(reduce)return;const cols=['#FF6A1A','#1D3BB3','#14915a','#f6c90e'];
+    for(let n=0;n<44;n++){const d=document.createElement('div');d.className='conf';
+      d.style.left=Math.random()*100+'vw';d.style.background=cols[n%4];d.style.animationDelay=Math.random()*.6+'s';
+      document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+  }
+  function finish(why){
+    live=false;clearInterval(timer);
+    const sc=ans.reduce((s,a,k)=>s+(a===Q[k].a?1:0),0);
+    box.innerHTML=`<p class="note" style="margin:0 0 8px">${why}</p><div class="score">${sc} / ${Q.length}</div>
+      <p style="margin:8px 0 18px">${sc>=4?'Excellent work.':sc>=3?'Good attempt. Review the missed questions below.':'Keep practising. Review the answers below.'}</p>`+
+      Q.map((q,k)=>`<p class="q" style="font-size:1rem;margin:14px 0 8px">${k+1}. ${q.q}</p>`+
+        q.o.map((t,m)=>`<div class="opt ${m===q.a?'good':(m===ans[k]?'bad':'')}" style="cursor:default">${t}</div>`).join('')).join('')+
+      `<button class="btn" id="again">Take it again</button><p class="note">In the real version each student gets one attempt, and answers are checked on the server.</p>`;
+    $('again').onclick=intro;
+    if(sc>=4)confetti();
+  }
+  function intro(){
+    box.innerHTML=`<h3 class="ui" style="font-size:1.4rem;margin-bottom:6px">Sample Test: Physical Chemistry Basics</h3>
+      <p style="color:var(--muted);margin-bottom:16px">5 questions, 2 minutes. Questions are timed, tab switches are tracked and results appear instantly.</p>
+      <button class="btn" id="go">Start test</button>`;
+    $('go').onclick=start;
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(live&&document.hidden){strikes++;if(strikes>=MAXS)finish('Auto-submitted: too many tab switches');else head()}
+  });
+  intro();
+})();
+
+/* main loop */
+(function tick(){if(!document.hidden)loops.forEach(f=>f());requestAnimationFrame(tick)})();
+</script>
+</body>
+</html>
